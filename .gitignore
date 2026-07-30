@@ -1,0 +1,51 @@
+# Ambiente Virtual
+venv/
+env/
+ENV/
+.venv/
+
+# Banco de Dados (NÃO subir!)
+*.db
+*.sqlite
+*.sqlite3
+inventario.db
+
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+
+# Flask
+instance/
+
+# Uploads temporários
+static/uploads/*.xlsx
+static/uploads/*.xls
+static/uploads/*.csv
+!static/uploads/.gitkeep
+
+# Logs
+*.log
+
+# Variáveis de ambiente (SENSÍVEL!)
+.env
+.env.local
+.env.production
+*.env
+
+# IDE
+.vscode/
+.idea/
+*.swp
+
+# Sistema
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# Backups
+*.bak
+backups/
+
+# Azure
+.azure/

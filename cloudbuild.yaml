@@ -1,0 +1,38 @@
+# =============================================
+# Cloud Build - build da imagem e deploy no Cloud Run
+# Uso: gcloud builds submit --config cloudbuild.yaml
+# (ou conecte este repo ao Cloud Build pra deploy automático a cada push)
+# =============================================
+steps:
+  # 1. Build da imagem Docker
+  - name: 'gcr.io/cloud-builders/docker'
+    args:
+      - 'build'
+      - '-t'
+      - 'southamerica-east1-docker.pkg.dev/$PROJECT_ID/inventario-housi/app:$SHORT_SHA'
+      - '.'
+
+  # 2. Push da imagem pro Artifact Registry
+  - name: 'gcr.io/cloud-builders/docker'
+    args:
+      - 'push'
+      - 'southamerica-east1-docker.pkg.dev/$PROJECT_ID/inventario-housi/app:$SHORT_SHA'
+
+  # 3. Deploy no Cloud Run
+  - name: 'gcr.io/google-cloud-sdk/slim'
+    args:
+      - 'gcloud'
+      - 'run'
+      - 'deploy'
+      - 'inventario-housi'
+      - '--image=southamerica-east1-docker.pkg.dev/$PROJECT_ID/inventario-housi/app:$SHORT_SHA'
+      - '--region=southamerica-east1'
+      - '--platform=managed'
+      - '--add-cloudsql-instances=$PROJECT_ID:southamerica-east1:db-inventario-housi'
+      - '--allow-unauthenticated'
+
+images:
+  - 'southamerica-east1-docker.pkg.dev/$PROJECT_ID/inventario-housi/app:$SHORT_SHA'
+
+options:
+  logging: CLOUD_LOGGING_ONLY
